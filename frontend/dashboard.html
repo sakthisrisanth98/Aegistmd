@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisMTD - Dual-Mode Cyber Defense Platform</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <!-- Use local vendor bundles so the globe works even when CDNs are blocked -->
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="assets/vendor/globe.gl.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="brand-icon">🛡️</span>
+                <div class="brand-text">
+                    <h1>AegisMTD</h1>
+                    <p>Dual-Mode Cyber Defense Platform</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="mode-indicator" id="modeIndicator">
+                    <span class="mode-icon">🎭</span>
+                    <span class="mode-text">DEMO MODE</span>
+                </div>
+                <div class="time-display" id="current-time">--:--:--</div>
+                <a href="/settings" class="settings-link">⚙️ Settings</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <!-- Status Cards -->
+        <section class="status-grid">
+            <div class="status-card threat-level">
+                <div class="card-header">
+                    <h3>Threat Level</h3>
+                    <span class="card-icon">🚨</span>
+                </div>
+                <div class="card-value">
+                    <span class="threat-badge" id="threat-level">LOW</span>
+                </div>
+            </div>
+            
+            <div class="status-card risk-score">
+                <div class="card-header">
+                    <h3>Risk Score</h3>
+                    <span class="card-icon">📊</span>
+                </div>
+                <div class="card-value">
+                    <span class="risk-value" id="risk-score">0%</span>
+                </div>
+            </div>
+            
+            <div class="status-card active-threats">
+                <div class="card-header">
+                    <h3>Active Threats</h3>
+                    <span class="card-icon">⚠️</span>
+                </div>
+                <div class="card-value" id="active-threats">0</div>
+            </div>
+            
+            <div class="status-card blocked-ips">
+                <div class="card-header">
+                    <h3>Blocked IPs</h3>
+                    <span class="card-icon">🚫</span>
+                </div>
+                <div class="card-value" id="blocked-ips">0</div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Attack Trends (24 Hours)</h3>
+                </div>
+                <canvas id="attack-trend-chart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Attack Type Distribution</h3>
+                </div>
+                <canvas id="attack-types-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Globe and Activity Section -->
+        <section class="main-content">
+            <div class="globe-section">
+                <div class="globe-header">
+                    <h3>Global Threat Intelligence</h3>
+                    <div class="globe-controls">
+                        <button id="reset-globe-button" class="btn-secondary" onclick="resetGlobeView()">🔄 Reset View</button>
+                        <button id="init-demo-btn" class="btn-primary" onclick="initializeDemo()">🎭 Initialize Demo</button>
+                    </div>
+                </div>
+                <div class="globe-container">
+                    <div id="threat-globe"></div>
+                </div>
+                <div class="globe-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="globe-threats">0</span>
+                        <span class="stat-label">Threats</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="globe-countries">0</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="activity-section">
+                <div class="activity-header">
+                    <h3>Recent Activity</h3>
+                    <span class="activity-count" id="activity-count">0 events</span>
+                </div>
+                <div class="activity-feed" id="activity-feed">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <p>No recent activity</p>
+                        <p class="empty-subtitle">Security events will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Info Section -->
+        <section class="info-section">
+            <div class="info-card">
+                <h3>Top Attackers</h3>
+                <div id="top-attackers-list">
+                    <div class="empty-state">No data available</div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3>Honeypot Sessions</h3>
+                <div id="honeypot-sessions-list">
+                    <div class="empty-state">No sessions recorded</div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3>System Status</h3>
+                <div id="system-status">
+                    <div class="status-item">
+                        <span class="status-label">Platform:</span>
+                        <span class="status-value">Operational</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Mode:</span>
+                        <span class="status-value" id="current-mode">Demo</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Uptime:</span>
+                        <span class="status-value" id="uptime">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="assets/js/mode-controller.js"></script>
+    <script src="assets/js/data-services.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/globe.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/dashboard-new.js"></script>
+</body>
+</html>

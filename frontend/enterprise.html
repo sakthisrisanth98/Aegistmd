@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisMTD - Defense Console</title>
+    <link rel="stylesheet" href="enterprise.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/dark/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <!-- Use local vendor bundles so the globe works even when CDNs are blocked -->
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="assets/vendor/globe.gl.min.js"></script>
+    <script src="https://js.arcgis.com/4.34/"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">A</span>
+                <span class="brand-name">AegisMTD</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-view="overview">Overview</a>
+                <a href="#" class="nav-link" data-view="containers">Containers</a>
+                <a href="#" class="nav-link" data-view="network">Network</a>
+                <a href="#" class="nav-link" data-view="threat">Threat Intelligence</a>
+                <a href="#" class="nav-link" data-view="reports">Reports</a>
+                <a href="#" class="nav-link" data-view="settings">Settings</a>
+            </div>
+            <div class="nav-actions">
+                <span class="user-badge" id="user-badge">GUEST</span>
+                <span class="status-badge" id="system-status">ACTIVE</span>
+                <span class="time-display" id="current-time">--:--:--</span>
+                <button class="nav-logout" id="logout-button" type="button">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="modeBanner" class="mode-banner" style="display: none;">
+        <div class="mode-banner-content">
+            <span class="mode-icon">MODE</span>
+            <span class="mode-text" id="modeText">DEMO MODE ACTIVE</span>
+            <span class="mode-description" id="modeDescription">Simulated traffic for presentation and testing</span>
+        </div>
+    </div>
+
+    <main class="main-content" id="main-content">
+        <section id="overview-section" class="content-section">
+            <div class="hero-section">
+                <div class="hero-grid">
+                    <div class="hero-card status-card">
+                        <div class="card-label">System Status</div>
+                        <div class="card-value">
+                            <span class="status-indicator" id="adaptive-status">ACTIVE</span>
+                        </div>
+                    </div>
+                    <div class="hero-card risk-card">
+                        <div class="card-label">Risk Score</div>
+                        <div class="risk-gauge">
+                            <canvas id="riskGauge" width="120" height="120"></canvas>
+                            <div class="risk-value" id="risk-value">0%</div>
+                        </div>
+                    </div>
+                    <div class="hero-card threats-card">
+                        <div class="card-label">Active Threats</div>
+                        <div class="card-value" id="active-threats">0</div>
+                    </div>
+                    <div class="hero-card level-card">
+                        <div class="card-label">Threat Level</div>
+                        <div class="threat-badge" id="threat-badge">LOW</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon danger">BLK</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="blocked-count">0</div>
+                        <div class="stat-label">Blocked IPs</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon info">MTD</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="mutation-count">0</div>
+                        <div class="stat-label">Service Mutations</div>
+                        <div class="stat-helper" id="mutation-helper">No active changes</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon infra">CTR</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="container-count">0</div>
+                        <div class="stat-label">Active Containers</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warn">HNY</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="honeypot-count">0</div>
+                        <div class="stat-label">Honeypot Hits</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3>Attack Trend (24 Hours)</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3>Attack Type Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="globe-section">
+                <div class="globe-info-panel">
+                    <div class="info-header">
+                        <h3>Global Threat Intelligence</h3>
+                        <p class="info-subtitle">Real-time map of attack origins and severity</p>
+                        <div class="globe-actions">
+                            <button id="generateTestDataButton" class="test-button" onclick="generateTestData()">Generate Test Data</button>
+                            <button id="initializeDemoButton" class="test-button" onclick="initializeDemoMode()">Initialize Demo</button>
+                            <button class="test-button secondary" onclick="resetGlobeView()">Reset View</button>
+                        </div>
+                    </div>
+                    <div class="threat-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="globe-total-threats">0</div>
+                            <div class="stat-label">Total Threats</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="globe-countries">0</div>
+                            <div class="stat-label">Countries</div>
+                        </div>
+                    </div>
+                    <div class="threat-details" id="threat-details">
+                        <h4>Threat Details</h4>
+                        <div id="threat-info">
+                            <p class="empty-state">No real threats detected yet. Markers appear only for live runtime events.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="globe-container">
+                    <div id="threat-globe" class="threat-globe"></div>
+                </div>
+            </div>
+
+            <div class="activity-section">
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="activity-list" id="activity-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="containers-section" class="content-section" style="display:none;">
+            <div class="page-header">
+                <h2>Container Management</h2>
+            </div>
+            <div class="container-summary-grid">
+                <div class="container-summary-card">
+                    <span class="card-label">Running Services</span>
+                    <div class="report-summary-value" id="containers-running-count">0</div>
+                    <p class="report-summary-meta">Operational backend, frontend, and deception services currently visible.</p>
+                </div>
+                <div class="container-summary-card">
+                    <span class="card-label">Core Services</span>
+                    <div class="report-summary-value" id="containers-core-count">0</div>
+                    <p class="report-summary-meta">Platform-facing services supporting the dashboard and application runtime.</p>
+                </div>
+                <div class="container-summary-card">
+                    <span class="card-label">Honeypot Services</span>
+                    <div class="report-summary-value" id="containers-honeypot-count">0</div>
+                    <p class="report-summary-meta">Deception services exposed to capture and study hostile interaction.</p>
+                </div>
+            </div>
+            <div class="containers-grid" id="containers-grid"></div>
+        </section>
+
+        <section id="network-section" class="content-section" style="display:none;">
+            <div class="page-header">
+                <h2>Network Security</h2>
+            </div>
+            <div class="network-summary-grid">
+                <div class="network-summary-card">
+                    <span class="card-label">Blocked Sources</span>
+                    <div class="report-summary-value" id="network-blocked-count">0</div>
+                    <p class="report-summary-meta">Unique attacker IPs currently blocked by the defense layer.</p>
+                </div>
+                <div class="network-summary-card">
+                    <span class="card-label">Active Rules</span>
+                    <div class="report-summary-value" id="network-rules-count">0</div>
+                    <p class="report-summary-meta">Firewall responses currently applied to suspicious traffic.</p>
+                </div>
+            </div>
+            <div class="network-grid">
+                <div class="network-card">
+                    <div class="card-header">
+                        <h3>Blocked IP Addresses</h3>
+                        <span class="reports-list-meta">Latest five entries visible</span>
+                    </div>
+                    <div id="blocked-ips-list" class="network-list-shell"></div>
+                </div>
+                <div class="network-card">
+                    <div class="card-header">
+                        <h3>Firewall Rules</h3>
+                        <span class="reports-list-meta">Response actions</span>
+                    </div>
+                    <div id="firewall-rules" class="network-list-shell"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="threat-section" class="content-section" style="display:none;">
+            <div class="page-header">
+                <h2>Threat Intelligence</h2>
+            </div>
+            <div class="threat-intel-summary">
+                <div class="threat-summary-card">
+                    <span class="card-label">Top Threat Actors</span>
+                    <div class="report-summary-value" id="threat-actor-count">0</div>
+                    <p class="report-summary-meta">Distinct attacker sources ranked by observed activity.</p>
+                </div>
+                <div class="threat-summary-card">
+                    <span class="card-label">Dominant Source</span>
+                    <div class="threat-summary-value threat-summary-inline" id="threat-dominant-source">None</div>
+                    <p class="report-summary-meta">Highest-frequency source currently driving the threat picture.</p>
+                </div>
+                <div class="threat-summary-card">
+                    <span class="card-label">Timeline Events</span>
+                    <div class="report-summary-value" id="threat-timeline-count">0</div>
+                    <p class="report-summary-meta">Recent classified events visible in the attack timeline feed.</p>
+                </div>
+            </div>
+            <div class="threat-grid">
+                <div class="threat-card">
+                    <div class="card-header">
+                        <h3>Top Attackers</h3>
+                        <span class="reports-list-meta">Ranked by attack volume</span>
+                    </div>
+                    <div id="top-attackers"></div>
+                </div>
+                <div class="threat-card">
+                    <div class="card-header">
+                        <h3>Attack Timeline</h3>
+                        <span class="reports-list-meta">Latest six events visible</span>
+                    </div>
+                    <div id="attack-timeline-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reports-section" class="content-section" style="display:none;">
+            <div class="page-header">
+                <h2>Incident Reports</h2>
+            </div>
+            <div class="reports-card reports-shell">
+                <div class="reports-toolbar">
+                    <div class="reports-toolbar-copy">
+                        <span class="section-kicker">Export Workspace</span>
+                        <h3>Generate, review, download, and manage incident reports for the active mode.</h3>
+                        <p>Reports are tagged by mode so demo exports and real defense exports stay clearly separated.</p>
+                    </div>
+                    <div class="reports-toolbar-actions">
+                        <button class="test-button secondary" type="button" onclick="loadReports()">Refresh List</button>
+                        <button class="primary-button" id="generate-report-button" onclick="generateReport()">Generate Incident Report</button>
+                    </div>
+                </div>
+
+                <div class="reports-summary-grid">
+                    <div class="report-summary-card">
+                        <span class="card-label">Active Mode</span>
+                        <div class="report-summary-value" id="reports-current-mode">DEMO</div>
+                        <p class="report-summary-meta" id="reports-mode-copy">Reports will be generated using current mode data.</p>
+                    </div>
+                    <div class="report-summary-card">
+                        <span class="card-label">Saved Reports</span>
+                        <div class="report-summary-value" id="reports-total-count">0</div>
+                        <p class="report-summary-meta">Stored incident exports available for download.</p>
+                    </div>
+                    <div class="report-summary-card">
+                        <span class="card-label">Access Level</span>
+                        <div class="report-summary-value" id="reports-access-level">Viewer</div>
+                        <p class="report-summary-meta" id="reports-access-copy">Read-only report access.</p>
+                    </div>
+                </div>
+
+                <div id="report-status" class="report-status"></div>
+
+                <div class="reports-list-shell">
+                    <div class="reports-list-header">
+                        <h3>Report Library</h3>
+                        <span class="reports-list-meta" id="reports-list-meta">No reports loaded</span>
+                    </div>
+                    <div id="reports-list" class="reports-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings-section" class="content-section" style="display:none;">
+            <div class="page-header">
+                <h2>System Settings</h2>
+            </div>
+            <div class="settings-grid">
+                <div class="settings-card mode-selector">
+                    <div class="settings-section-head">
+                        <div>
+                            <span class="section-kicker">Control Center</span>
+                            <h3>Operation Mode</h3>
+                        </div>
+                        <p class="settings-section-copy">Choose how the platform behaves: safe presentation traffic in Demo Mode or live runtime monitoring in Real Defense Mode.</p>
+                    </div>
+                    <div class="mode-toggle-container">
+                        <div class="mode-buttons">
+                            <button class="mode-button active" id="demo-mode-btn" onclick="switchMode('demo')">
+                                <span class="mode-icon">DEMO</span>
+                                <span class="mode-title">Demo Mode</span>
+                                <span class="mode-desc">Simulated threats for presentation</span>
+                                <span class="mode-meta">Safe simulation mode with no real network changes.</span>
+                            </button>
+                            <button class="mode-button" id="real-mode-btn" onclick="switchMode('real')">
+                                <span class="mode-icon">REAL</span>
+                                <span class="mode-title">Real Defense Mode</span>
+                                <span class="mode-desc">Live attack detection and response</span>
+                                <span class="mode-meta">Shows only real runtime threats, responses, and system state.</span>
+                            </button>
+                        </div>
+                        <div class="mode-status" id="mode-status">
+                            <span class="status-indicator demo">DEMO MODE ACTIVE</span>
+                            <p class="mode-info">Safe simulation mode with no real network changes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-card settings-feature-card">
+                    <div class="settings-feature-head">
+                        <div>
+                            <h3>Adaptive Defense</h3>
+                            <p class="settings-feature-copy">Allows the platform to respond dynamically as threat posture changes.</p>
+                        </div>
+                        <span class="type-pill">Defense</span>
+                    </div>
+                    <label class="toggle-switch settings-toggle">
+                        <input type="checkbox" id="adaptive-mode" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-copy">
+                            <span class="toggle-label">Enable Adaptive Mode</span>
+                            <span class="toggle-help">Adjust defense behavior automatically when the risk state changes.</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="settings-card settings-feature-card">
+                    <div class="settings-feature-head">
+                        <div>
+                            <h3>Auto Mutation</h3>
+                            <p class="settings-feature-copy">Controls whether service mutation can be triggered automatically by the defense engine.</p>
+                        </div>
+                        <span class="type-pill">MTD</span>
+                    </div>
+                    <label class="toggle-switch settings-toggle">
+                        <input type="checkbox" id="auto-mutation" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-copy">
+                            <span class="toggle-label">Enable Automatic Service Mutation</span>
+                            <span class="toggle-help">Rotate or alter exposed service characteristics when the platform reaches mutation thresholds.</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="settings-card settings-status-card">
+                    <span class="card-label">Access Profile</span>
+                    <div class="settings-status-value" id="settings-access-role">Viewer</div>
+                    <p class="settings-feature-copy" id="settings-access-copy">Read-only visibility into the platform dashboard.</p>
+                </div>
+                <div class="settings-card settings-status-card">
+                    <span class="card-label">Mode Guardrails</span>
+                    <div class="settings-status-value" id="settings-mode-guard">Separated</div>
+                    <p class="settings-feature-copy" id="settings-mode-copy">Demo and real runtime data are visually and logically separated.</p>
+                </div>
+                <div class="settings-card settings-status-card">
+                    <span class="card-label">Monitoring State</span>
+                    <div class="settings-status-value">Active</div>
+                    <p class="settings-feature-copy">Core telemetry, dashboard updates, and threat monitoring remain available in both modes.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="location-modal" id="location-modal" aria-hidden="true">
+        <div class="location-modal-backdrop" onclick="closeLocationScene()"></div>
+        <div class="location-modal-panel">
+            <div class="location-modal-header">
+                <div>
+                    <h3 id="location-modal-title">3D Threat Location</h3>
+                    <p id="location-modal-subtitle">Approximate geolocation drill-down</p>
+                </div>
+                <button class="location-close" type="button" onclick="closeLocationScene()">Close</button>
+            </div>
+            <div class="location-map" id="location-map"></div>
+        </div>
+    </div>
+
+    <script src="globe.js"></script>
+    <script src="enterprise.js"></script>
+</body>
+</html>

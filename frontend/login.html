@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisMTD - Login</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="login-shell">
+        <section class="login-visual">
+            <div class="visual-grid"></div>
+            <div class="visual-orbit visual-orbit-one"></div>
+            <div class="visual-orbit visual-orbit-two"></div>
+            <div class="visual-content">
+                <div class="visual-topline">
+                    <span class="visual-kicker">Defense Console</span>
+                    <span class="visual-status">Secure Access</span>
+                </div>
+                <h2>AegisMTD secure platform access.</h2>
+                <p>Sign in to open the cyber defense console.</p>
+                <div class="visual-points">
+                    <div class="help-card">
+                        <strong>Admin</strong>
+                        <span>Full control</span>
+                    </div>
+                    <div class="help-card">
+                        <strong>Viewer</strong>
+                        <span>Read-only monitoring</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="login-panel">
+            <div class="login-panel-inner">
+                <div class="login-brand">
+                    <span class="brand-icon">A</span>
+                    <div>
+                        <h1>AegisMTD</h1>
+                        <p>Secure access to the defense console</p>
+                    </div>
+                </div>
+
+                <div class="login-copy">
+                    <span class="login-eyebrow">Authentication</span>
+                    <h2>Sign In</h2>
+                    <p>Use your account to continue.</p>
+                </div>
+
+                <form id="login-form" class="login-form">
+                    <label>
+                        <span>Username or Email</span>
+                        <input id="identity" name="identity" type="text" autocomplete="username" required>
+                    </label>
+
+                    <label>
+                        <span>Password</span>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    </label>
+
+                    <button type="submit" id="login-button">Login</button>
+                </form>
+
+                <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+
+                <div class="login-support">
+                    <div class="login-role-grid">
+                        <div class="help-card role-card">
+                            <strong>Admin</strong>
+                            <span>Settings, controls, reports</span>
+                        </div>
+                        <div class="help-card role-card">
+                            <strong>Viewer</strong>
+                            <span>Monitoring only</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="login.js"></script>
+</body>
+</html>

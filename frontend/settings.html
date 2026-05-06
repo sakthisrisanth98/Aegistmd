@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisMTD - Settings</title>
+    <link rel="stylesheet" href="assets/css/settings.css">
+    <link rel="stylesheet" href="enterprise.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🛡️ AegisMTD</h1>
+                <p>Dual-Mode Deception-Based Cloud Cyber Defense Platform</p>
+            </div>
+            <nav class="nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="settings.html" class="active">Settings</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="settings-container">
+                <h2>Platform Settings</h2>
+                
+                <!-- Current Mode Display -->
+                <div class="current-mode" id="currentModeDisplay">
+                    <h3>Current Mode</h3>
+                    <div class="mode-indicator" id="modeIndicator">
+                        <span class="mode-badge" id="modeBadge">DEMO MODE</span>
+                        <p id="modeDescription">Safe simulation environment for presentations and testing</p>
+                    </div>
+                </div>
+
+                <!-- Mode Selection -->
+                <div class="mode-selection">
+                    <h3>Select Operation Mode</h3>
+                    
+                    <div class="mode-options">
+                        <div class="mode-option" id="demoModeOption">
+                            <div class="mode-header">
+                                <input type="radio" id="demoMode" name="operationMode" value="demo">
+                                <label for="demoMode">
+                                    <h4>🎭 Demo Mode</h4>
+                                </label>
+                            </div>
+                            <div class="mode-details">
+                                <p><strong>Purpose:</strong> Safe simulation environment</p>
+                                <ul>
+                                    <li>Generates realistic attack scenarios</li>
+                                    <li>Perfect for presentations and testing</li>
+                                    <li>No real network changes</li>
+                                    <li>Shows global threat visualization</li>
+                                    <li>Simulated attack analytics</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mode-option" id="realModeOption">
+                            <div class="mode-header">
+                                <input type="radio" id="realMode" name="operationMode" value="real">
+                                <label for="realMode">
+                                    <h4>🛡️ Real Defense Mode</h4>
+                                </label>
+                            </div>
+                            <div class="mode-details">
+                                <p><strong>Purpose:</strong> Live attack detection and response</p>
+                                <ul>
+                                    <li>Detects actual network intrusions</li>
+                                    <li>Automatic IP blocking</li>
+                                    <li>Honeypot deployment</li>
+                                    <li>Real-time threat response</li>
+                                    <li>Deception-based defense</li>
+                                </ul>
+                                <div class="warning">
+                                    ⚠️ <strong>Warning:</strong> This mode will make actual network security changes
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Settings -->
+                <div class="feature-settings">
+                    <h3>Feature Configuration</h3>
+                    
+                    <div class="feature-toggles">
+                        <div class="toggle-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="deceptionEnabled" class="toggle-input">
+                                <span class="toggle-slider"></span>
+                                Deception Technology
+                            </label>
+                            <p class="toggle-description">Enable honeypots and decoy services</p>
+                        </div>
+
+                        <div class="toggle-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="firewallEnabled" class="toggle-input">
+                                <span class="toggle-slider"></span>
+                                Firewall Protection
+                            </label>
+                            <p class="toggle-description">Automatic IP blocking and rate limiting</p>
+                        </div>
+
+                        <div class="toggle-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="mtdEnabled" class="toggle-input">
+                                <span class="toggle-slider"></span>
+                                Moving Target Defense
+                            </label>
+                            <p class="toggle-description">Dynamic service mutation and endpoint changes</p>
+                        </div>
+
+                        <div class="toggle-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="liveUpdatesEnabled" class="toggle-input">
+                                <span class="toggle-slider"></span>
+                                Live Updates
+                            </label>
+                            <p class="toggle-description">Real-time dashboard updates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+                    <button id="resetDemo" class="btn btn-secondary">Reset Demo Data</button>
+                    <button id="exportLogs" class="btn btn-secondary">Export Logs</button>
+                </div>
+
+                <!-- Status Messages -->
+                <div id="statusMessage" class="status-message" style="display: none;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/settings.js"></script>
+</body>
+</html>

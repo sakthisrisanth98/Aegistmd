@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisMTD - Dual-Mode Cyber Defense Platform</title>
+    <link rel="stylesheet" href="enterprise.css">
+    <style>
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .platform-title {
+            font-size: 3rem;
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        
+        .platform-subtitle {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .mode-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+        
+        .mode-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .mode-card:hover {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .mode-card h3 {
+            color: #00ff88;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .mode-card p {
+            color: #cccccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .mode-card ul {
+            color: #aaaaaa;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .mode-card li {
+            margin-bottom: 8px;
+        }
+        
+        .quick-start {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 600px;
+            margin-top: 40px;
+        }
+        
+        .quick-start h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+        
+        .quick-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .quick-link {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000000;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quick-link:hover {
+            background: linear-gradient(135deg, #00cc6a, #00aa55);
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: #000000;
+        }
+        
+        @media (max-width: 768px) {
+            .mode-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform-title {
+                font-size: 2rem;
+            }
+            
+            .platform-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🛡️ AegisMTD</h1>
+                <p>Enterprise Cloud Defense Platform</p>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+        </header>
+
+        <main class="welcome-container">
+            <h1 class="platform-title">AegisMTD</h1>
+            <p class="platform-subtitle">Dual-Mode Deception-Based Cloud Cyber Defense Platform</p>
+            
+            <div class="mode-cards">
+                <div class="mode-card" onclick="window.location.href='settings.html'">
+                    <h3>🎭 Demo Mode</h3>
+                    <p>Safe simulation environment for presentations and testing</p>
+                    <ul>
+                        <li>Realistic attack scenarios</li>
+                        <li>Global threat visualization</li>
+                        <li>Perfect for demonstrations</li>
+                        <li>No real network changes</li>
+                    </ul>
+                </div>
+                
+                <div class="mode-card" onclick="window.location.href='settings.html'">
+                    <h3>🛡️ Real Defense Mode</h3>
+                    <p>Live attack detection and automated response</p>
+                    <ul>
+                        <li>Real-time threat detection</li>
+                        <li>Automatic IP blocking</li>
+                        <li>Honeypot deployment</li>
+                        <li>Deception-based defense</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="quick-start">
+                <h3>Quick Start</h3>
+                <p>Choose your access point to begin:</p>
+                <div class="quick-links">
+                    <a href="dashboard.html" class="quick-link">Dashboard</a>
+                    <a href="settings.html" class="quick-link">Settings</a>
+                    <a href="/api/status" class="quick-link">API Status</a>
+                </div>
+            </div>
+        </main>
+
+        <footer style="text-align: center; padding: 20px; color: #666;">
+            <p>⚠️ <strong>Security Notice:</strong> Always run in Demo Mode for testing. Real Mode will make actual network security changes.</p>
+        </footer>
+    </div>
+</body>
+</html>

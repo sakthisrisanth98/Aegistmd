@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  # AegisMTD Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../Dockerfile.backend
+    container_name: aegis-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - PYTHONPATH=/app
+      - DATABASE_URL=sqlite:///data/aegis.db
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - aegis-network
+
+  # Frontend Web Server
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../Dockerfile.frontend
+    container_name: aegis-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - aegis-network
+
+  # Web Honeypot
+  honeypot-web:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.honeypot
+    container_name: honeypot-web
+    ports:
+      - "8080:8080"
+    environment:
+      - HONEYPOT_TYPE=web
+      - LOG_LEVEL=INFO
+      - DATABASE_URL=sqlite:///data/aegis.db
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - aegis-network
+
+  # SSH Honeypot (Optional)
+  honeypot-ssh:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.honeypot
+    container_name: honeypot-ssh
+    ports:
+      - "2222:2222"
+    environment:
+      - HONEYPOT_TYPE=ssh
+      - LOG_LEVEL=INFO
+      - DATABASE_URL=sqlite:///data/aegis.db
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - aegis-network
+    profiles:
+      - full
+
+volumes:
+  aegis_data:
+    driver: local
+  aegis_logs:
+    driver: local
+
+networks:
+  aegis-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
