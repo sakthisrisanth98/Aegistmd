@@ -15,6 +15,14 @@ This repository contains the full platform:
 ## Screenshots
 
 <img width="1919" height="1034" alt="Screenshot 2026-05-06 192632" src="https://github.com/user-attachments/assets/b71db9e6-433a-4e35-8380-dddbab4afb28" />
+<img width="1907" height="1033" alt="Screenshot 2026-05-06 192651" src="https://github.com/user-attachments/assets/d6fecd01-8653-43c8-b009-58ded3bfc281" />
+<img width="1906" height="1027" alt="Screenshot 2026-05-06 192711" src="https://github.com/user-attachments/assets/865ea8c0-5a29-48bd-892b-eed9836206a1" />
+<img width="1919" height="1032" alt="Screenshot 2026-05-06 192724" src="https://github.com/user-attachments/assets/e7dd3a41-6010-456a-8498-ac1d372f19ae" />
+<img width="1919" height="1035" alt="Screenshot 2026-05-06 192733" src="https://github.com/user-attachments/assets/b63bc770-8865-4f45-8998-119a65d4926f" />
+
+
+
+
 
 
 ## Live Pages
