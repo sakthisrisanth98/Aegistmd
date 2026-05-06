@@ -14,19 +14,8 @@ This repository contains the full platform:
 
 ## Screenshots
 
-Add your screenshots into `docs/screenshots/` and reference them like this:
+<img width="1919" height="1034" alt="Screenshot 2026-05-06 192632" src="https://github.com/user-attachments/assets/b71db9e6-433a-4e35-8380-dddbab4afb28" />
 
-```md
-![Overview](docs/screenshots/overview.png)
-![Global Threat Intelligence](docs/screenshots/globe.png)
-![Reports](docs/screenshots/reports.png)
-![Settings](docs/screenshots/settings.png)
-![Login](docs/screenshots/login.png)
-```
-
-Notes:
-- Keep file names simple (lowercase, no spaces).
-- Recommended size: 1600px wide or more.
 
 ## Live Pages
 
